@@ -1,9 +1,4 @@
 {
-  "compilerOptions": {
-    "noEmit": true,
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "allowImportingTsExtensions": true,
-    "esModuleInterop": true
-  }
+  "extends": "@admin-next/tsconfig/node.json",
+  "include": ["vite.config.ts"]
 }

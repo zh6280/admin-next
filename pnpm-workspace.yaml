@@ -1,19 +1,28 @@
 packages:
-  - apps/*
+  - apps/website/*
   - packages/*
-  - tools/*
+  - tooling/build
+  - tooling/tsconfig
 
 catalogMode: prefer
 
+# 默认 catalog：各 app 共用且应保持一致的依赖版本
 catalog:
-  "@types/node": ^24
-  typescript: ^7.0.2
-  vite: npm:@voidzero-dev/vite-plus-core@1.5.1
-  vite-plus: 1.5.1
+  "@types/node": ^26.6.11
+  typescript: ~7.0.2
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
+
+# 具名 catalog：仅放各 app「私有」或「需偏离默认基准」的依赖
+# 引用方式：package.json 中写 "catalog:vue" / "catalog:react"
+catalogs:
+  # Vue app 暂未接入（等 Vue 3.6 + 原生 TS 7）；保留空具名 catalog，接入时再填版本。
+  vue: {}
+  react:
+    "@types/react": ^19.3.3
+    "@types/react-dom": ^19.3.0
+    "@vitejs/plugin-react": ^6.3.0
+    react: ^19.3.1
+    react-dom: ^19.3.1
 overrides:
   vite@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-  allowedVersions:
-    vite: "*"

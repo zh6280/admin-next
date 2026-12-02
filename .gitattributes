@@ -1,0 +1,19 @@
+# 统一换行符：无论开发者本地 git core.autocrlf 如何设置，文本文件在工作区
+# 一律使用 LF，与根 vite.config.ts 的 fmt.endOfLine="lf" 保持一致，避免
+# Windows 上 vp fmt / vp check 反复报告换行符差异（CRLF <-> LF churn）。
+* text=auto eol=lf
+
+# 显式声明二进制资源，跳过换行符转换与文本 diff
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.eot   binary
+
+# 锁文件由包管理器生成：保持 LF，diff 中折叠显示
+pnpm-lock.yaml -diff linguist-generated=true

@@ -2,22 +2,36 @@
   "name": "admin-next",
   "version": "0.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
-    "ready": "vp check && vp run -r test && vp run -r build",
-    "dev": "vp run website#dev"
+    "ready": "vp check && vp run -r build",
+    "lint:config": "node tooling/scripts/validate-lint-config.mjs",
+    "dev:all": "vp run -r --parallel dev",
+    "dev:react": "vp run --filter \"./apps/website/admin-react\" --fail-if-no-match dev",
+    "deps:check": "vp outdated -r",
+    "deps:up": "vp update -r",
+    "deps:up:major": "vp update -r -i --latest",
+    "deps:add:shared": "vp add --save-catalog --filter \"./apps/website/*\"",
+    "deps:add:react": "vp add --save-catalog-name react --filter \"./apps/website/admin-react\"",
+    "deps:add:dev:shared": "vp add -D --save-catalog --filter \"./apps/website/*\"",
+    "deps:add:dev:react": "vp add -D --save-catalog-name react --filter \"./apps/website/admin-react\""
   },
   "devDependencies": {
+    "@admin-next/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
     "vite-plus": "catalog:"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.18.0",
+      "version": "12.25.1",
       "onFail": "download"
     }
   },
   "engines": {
-    "node": ">=22.18.0"
-  }
+    "node": ">=26.14.0"
+  },
+  "packageManager": "pnpm@12.25.1"
 }

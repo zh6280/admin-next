@@ -1,0 +1,8 @@
+{
+  "extends": "@admin-next/tsconfig/web.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "jsx": "react-jsx"
+  },
+  "include": ["src"]
+}
